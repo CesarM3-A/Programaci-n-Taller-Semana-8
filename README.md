@@ -126,7 +126,7 @@ XOR cumple la **propiedad involutiva**: $(A \oplus K) \oplus K = A \oplus (K \op
 
 ### 2. ¿Qué ventajas ofrece `map` sobre un bucle `for` tradicional?
 
-`map` promueve la **inmutabilidad**: devuelve una nueva colección sin modificar la original y sin variables mutables (`var`). Además es **declarativo**, por lo que elimina el manejo manual de índices y previene errores de límite (*off-by-one*).
+`map` promueve la **inmutabilidad**: devuelve una nueva colección sin modificar la original y sin variables mutables (`var`). Además es **declarativo**, por lo que elimina el manejo manual de índices y previene errores de límite.
 
 ### 3. ¿Cómo ayuda el tipado estático a prevenir errores al pasar funciones como argumentos?
 
