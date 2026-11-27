@@ -38,7 +38,7 @@ val cifradoCaesar: (Char, Int) => Char = (c, k) => {
 val cifradoXOR: (Char, Int) => Char = (c, k) => (c ^ k).toChar
 ```
 
-![Captura del Código Principal](img/codigo_principal.png)
+<img width="976" height="519" alt="image" src="https://github.com/user-attachments/assets/b3e9dfad-a301-4a45-bab7-d0bfd2093c3b" />
 
 **Explicación:** `procesarMensaje` valida con `require` que la cadena no sea nula ni vacía y aplica la lambda `f` a cada carácter con `map` dentro de un bloque `Try`. `cifradoCaesar` aplica el desplazamiento modular (el doble `% 26` garantiza resultados positivos con claves negativas) y `cifradoXOR` ejecuta `^` a nivel de bits.
 
@@ -61,7 +61,7 @@ val cesarDescifrado = cesarCifrado.flatMap(txt => procesarMensaje(txt, -3, cifra
 | `cesarCifrado` | `Success("IXQFLRQDO")` |
 | `cesarDescifrado` | `Success("FUNCIONAL")` |
 
-![Captura Prueba César](img/prueba_cesar.png)
+<img width="557" height="74" alt="image" src="https://github.com/user-attachments/assets/b1db98b6-8db0-4559-8d7b-38967825b54c" />
 
 **Explicación:** `cesarCifrado` produce `Success("IXQFLRQDO")`. Luego `cesarDescifrado` aplica la clave invertida $k = -3$ sobre el texto cifrado y recupera `"FUNCIONAL"`.
 
@@ -92,7 +92,7 @@ val xorDescifrado = xorCifrado.flatMap(txt => procesarMensaje(txt, 5, cifradoXOR
 | `xorCifrado` | `Success("vfdid")` |
 | `xorDescifrado` | `Success("scala")` |
 
-![Captura Prueba XOR](img/prueba_xor.png)
+<img width="531" height="72" alt="image" src="https://github.com/user-attachments/assets/6252b3a4-11d3-447c-a586-d467ece990c5" />
 
 **Explicación:** al reaplicar la misma función con la misma clave sobre `"vfdid"` se recupera `"scala"`, gracias a la propiedad involutiva de XOR.
 
@@ -112,7 +112,7 @@ val errorCaracter = procesarMensaje("FUNCIONAL!", 3, cifradoCaesar)
 | `errorVacio` | `Failure(java.lang.IllegalArgumentException: requirement failed: El mensaje no puede estar vacio)` |
 | `errorCaracter` | `Failure(java.lang.IllegalArgumentException: Caracter no valido: !)` |
 
-![Captura Manejo de Errores](img/prueba_errores.png)
+<img width="1292" height="77" alt="image" src="https://github.com/user-attachments/assets/dbd999ab-8628-4bda-8e69-5e86ff1d11f7" />
 
 **Explicación:** ambas entradas generan un `Failure` con `IllegalArgumentException`, capturado por `Try` sin interrumpir la ejecución.
 
